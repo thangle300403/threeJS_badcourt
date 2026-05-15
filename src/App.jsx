@@ -3,26 +3,27 @@ import { Canvas } from "@react-three/fiber";
 import { OrbitControls } from "@react-three/drei";
 import * as THREE from "three";
 
-const RUG_WIDTH = 6.1;
+const COURT_SCALE = 0.72;
+const RUG_WIDTH = 6.1 * COURT_SCALE;
 const RUG_HEIGHT = 1;
-const RUG_DEPTH = 13.4;
-const LINE_WIDTH = 0.04;
+const RUG_DEPTH = 13.4 * COURT_SCALE;
+const LINE_WIDTH = 0.04 * COURT_SCALE;
 const TOP_SURFACE_Y = RUG_HEIGHT + 0.001;
 const HALF_WIDTH = RUG_WIDTH / 2;
 const HALF_DEPTH = RUG_DEPTH / 2;
-const SHORT_SERVICE_DISTANCE = 1.98;
-const DOUBLES_LONG_SERVICE_OFFSET = 0.76;
-const SINGLES_WIDTH = 5.18;
+const SHORT_SERVICE_DISTANCE = 1.98 * COURT_SCALE;
+const DOUBLES_LONG_SERVICE_OFFSET = 0.76 * COURT_SCALE;
+const SINGLES_WIDTH = 5.18 * COURT_SCALE;
 const SINGLES_SIDELINE_X = SINGLES_WIDTH / 2;
 const NET_HEIGHT = 1.55;
 const NET_THICKNESS = 0.03;
 const PLAYER_HEIGHT = 1.75;
 const PLAYER_RADIUS = 0.25;
 const PLAYER_START_POSITIONS = [
-  [-1.25, 2.8],
-  [1.25, 2.8],
-  [-1.25, -2.8],
-  [1.25, -2.8],
+  [-1.25 * COURT_SCALE, 2.8 * COURT_SCALE],
+  [1.25 * COURT_SCALE, 2.8 * COURT_SCALE],
+  [-1.25 * COURT_SCALE, -2.8 * COURT_SCALE],
+  [1.25 * COURT_SCALE, -2.8 * COURT_SCALE],
 ];
 function clamp(value, min, max) {
   return Math.min(Math.max(value, min), max);
