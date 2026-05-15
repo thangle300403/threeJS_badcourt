@@ -1,5 +1,5 @@
-import { useMemo, useState } from "react";
-import { Canvas } from "@react-three/fiber";
+import { useEffect, useMemo, useState } from "react";
+import { Canvas, useThree } from "@react-three/fiber";
 import { OrbitControls } from "@react-three/drei";
 import * as THREE from "three";
 
@@ -25,8 +25,35 @@ const PLAYER_START_POSITIONS = [
   [-1.25 * COURT_SCALE, -2.8 * COURT_SCALE],
   [1.25 * COURT_SCALE, -2.8 * COURT_SCALE],
 ];
+const PORTRAIT_CAMERA = {
+  position: [0, 10, 12],
+  fov: 50,
+};
+const PHONE_LANDSCAPE_CAMERA = {
+  position: [0, 7, 8],
+  fov: 42,
+};
+
 function clamp(value, min, max) {
   return Math.min(Math.max(value, min), max);
+}
+
+function ResponsiveCamera() {
+  const { camera, size } = useThree();
+
+  useEffect(() => {
+    const isPhoneLandscape =
+      size.width > size.height && size.width <= 950 && size.height <= 500;
+    const nextCamera = isPhoneLandscape
+      ? PHONE_LANDSCAPE_CAMERA
+      : PORTRAIT_CAMERA;
+
+    camera.position.set(...nextCamera.position);
+    camera.fov = nextCamera.fov;
+    camera.updateProjectionMatrix();
+  }, [camera, size.width, size.height]);
+
+  return null;
 }
 
 function CourtLine({ position, size }) {
@@ -283,13 +310,15 @@ export default function App() {
         </button>
       )}
       <Canvas
-        camera={{ position: [0, 10, 12], fov: 50 }}
+        camera={PORTRAIT_CAMERA}
         style={{
           width: "100%",
           height: "100%",
           background: "linear-gradient(to bottom, #87CEEB, #98FB98)",
         }}
       >
+        <ResponsiveCamera />
+
         <ambientLight intensity={1} />
 
         <directionalLight position={[2, 2, 2]} />
